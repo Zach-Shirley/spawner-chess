@@ -13,7 +13,7 @@ Checked 2026-12-24. Finished and playable. Live at https://zach-shirley.github.i
 - **Length:** about 50 turns each at Medium (usually 24 to 77) and 41 at Hard. Ordinary chess took 62. About 7 or 8 spawns a game.
 - **Levels:** Casual beat Easy 22 to 2, Medium beat Casual 19 to 5, Hard beat Medium 20 to 0, Expert beat Hard 11 to 6 with 3 draws. The last step is the smallest and least certain.
 - **Speed:** at most 0.6 seconds of processor time a reply up to Medium and 1.3 on Hard (`tests/results/speed.txt`). Expert is set to stop at 3.2; its processor-time run was cut short, but whole games on the page took up to 3.2 on a quiet run. While other programs were loading this PC, single replies took up to 5.9 seconds.
-- **Controls:** mouse, touch and keyboard on the built page at 1366 by 768, 390 by 700 and phone sideways. A full game at every level by touch, a reload mid-game, and play with the network off. Sound muted throughout.
+- **Controls:** mouse, touch and keyboard on the built page at 1366 by 768, 390 by 700, and sideways at 812 by 375 and 667 by 375. A full game at every level by touch, a reload mid-game, and play with the network off. Sound muted throughout.
 
 ## Not tested
 A real phone, Safari, the sounds by ear, and a person playing against the levels.
