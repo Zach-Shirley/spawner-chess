@@ -44,6 +44,16 @@ try {
     await g.page.getByRole("button", { name: /Hint/ }).click(); await g.page.waitForFunction(() => /Hint:/.test(document.querySelector(".turn-status").innerText)); check("hint", true, await g.page.locator(".turn-status").innerText());
     await g.ctx.close();
   }
+  if (!only || only === "sideways") for (const [w, h] of [[812, 375], [667, 375]]) {
+    const g = await open(w, h, true); await g.shot("home");
+    const inView = (name) => g.page.getByRole("button", { name }).evaluate((e) => { const r = e.getBoundingClientRect(), y = Math.min(innerHeight - 1, r.bottom - 2); return r.top >= 0 && r.bottom <= innerHeight && e.contains(document.elementFromPoint(r.left + r.width / 2, y)); });
+    check(`sideways home ${w}: every button in view`, await inView(/Play a Bot/) && await inView(/Pass & Play/) && await inView(/How to play/));
+    await g.page.getByRole("button", { name: /Play a Bot/ }).tap(); await g.page.waitForTimeout(300); await g.shot("setup"); check(`sideways setup ${w}: Start game in view`, await inView("Start game")); check(`sideways setup ${w}: opens at the top`, await g.page.locator(".modal-dialog").evaluate((e) => e.scrollTop === 0 && e.getBoundingClientRect().top >= 0)); check(`sideways setup ${w}: nothing hidden below`, await g.page.locator(".modal-dialog").evaluate((e) => e.scrollHeight <= e.clientHeight + 1));
+    await g.page.getByRole("button", { name: "Start game" }).tap(); const ok = g.page.getByRole("button", { name: "Got it" }); if (await ok.count()) await ok.tap();
+    await g.page.waitForFunction(() => document.querySelector(".movable-square")); await g.page.evaluate(() => document.querySelector(".movable-square").click()); await g.page.evaluate(() => document.querySelector(".legal-square").click()); await g.page.waitForTimeout(800);
+    await g.page.getByRole("button", { name: "Return home" }).tap(); await g.page.waitForTimeout(500); await g.shot("continue"); check(`sideways home ${w}: Continue and the rest in view`, await inView(/Continue/) && await inView(/Play a Bot/) && await inView(/Pass & Play/) && await inView(/How to play/));
+    await g.fits(`sideways ${w}`); await g.ctx.close();
+  }
   if (!only || only === "sideways") { const g = await open(700, 390, true); await g.shot("home"); await start(g, "Easy"); await g.page.waitForTimeout(400); await g.shot("game"); await g.fits("sideways"); await g.ctx.close(); }
   if (!only || only === "levels") for (const level of ["Easy", "Casual", "Medium", "Hard", "Expert"]) {
     // A full game by touch: the test's side plays loose captures-first moves until it's over.
