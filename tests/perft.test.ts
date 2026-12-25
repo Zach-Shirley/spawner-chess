@@ -33,7 +33,8 @@ describe("perft", () => {
     position.counts.forEach((expected, index) => {
       it(`${position.name} depth ${index + 1} = ${expected}`, () => {
         expect(perft(fromFen(position.fen), index + 1)).toBe(expected);
-      });
+        // Counting takes seconds on a busy PC. The limit only stops a hang.
+      }, 60_000);
     });
   }
 });

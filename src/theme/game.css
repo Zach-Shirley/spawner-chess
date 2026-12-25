@@ -1037,8 +1037,10 @@ button.move-part.reviewed {
 }
 
 .option-cards[aria-label="Bot difficulty"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
+.option-cards[aria-label="Bot difficulty"] > * { grid-column: span 2; }
+.option-cards[aria-label="Bot difficulty"] > :nth-child(n + 4) { grid-column: span 3; }
 
 @media (prefers-reduced-motion: reduce) {
   .square.hint-to::after,

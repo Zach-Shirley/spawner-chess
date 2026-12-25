@@ -20,10 +20,10 @@ async function open(w, h, touch) {
   const shot = (n) => page.screenshot({ path: `${out}/${w}-${n}.png` });
   return { ctx, page, hit, sq, saved, fits, shot };
 }
-const start = async (g, level, side = "White") => { await g.page.getByRole("button", { name: /Play a Bot/ }).click(); await g.page.getByRole("radio", { name: new RegExp(level) }).click(); await g.page.getByRole("radio", { name: side, exact: true }).click(); await g.page.getByRole("button", { name: "Start game" }).click(); const ok = g.page.getByRole("button", { name: "Got it" }); if (await ok.count()) await ok.click(); };
+const start = async (g, level, side = "White") => { await g.page.getByRole("button", { name: /Play a Bot/ }).click(); await g.page.getByRole("radio", { name: new RegExp("^" + level) }).click(); await g.page.getByRole("radio", { name: side, exact: true }).click(); await g.page.getByRole("button", { name: "Start game" }).click(); const ok = g.page.getByRole("button", { name: "Got it" }); if (await ok.count()) await ok.click(); };
 try {
   if (!only || only === "controls") for (const [w, h, touch] of [[1366, 768, false], [390, 700, true]]) {
-    const g = await open(w, h, touch); await g.shot("home"); await g.fits("home");
+    const g = await open(w, h, touch); await g.shot("home"); await g.fits("home"); if (KEY.startsWith("spawner")) { await g.page.getByRole("button", { name: /Play a Bot/ }).click(); await g.page.waitForTimeout(300); await g.shot("setup"); await g.fits("setup"); await g.page.keyboard.press("Escape"); }
     await g.page.getByRole("button", { name: /Pass & Play/ }).click(); await g.page.waitForTimeout(400); await g.shot("rules"); await g.fits("rules");
     await g.page.getByRole("button", { name: "Got it" }).click();
     for (const s of ["e2", "e4", "d7", "d5", "e4", "d5", "d8", "d5"]) await g.sq(s);
@@ -45,7 +45,7 @@ try {
     await g.ctx.close();
   }
   if (!only || only === "sideways") { const g = await open(700, 390, true); await g.shot("home"); await start(g, "Easy"); await g.page.waitForTimeout(400); await g.shot("game"); await g.fits("sideways"); await g.ctx.close(); }
-  if (!only || only === "levels") for (const level of ["Easy", "Medium", "Hard", "Expert"]) {
+  if (!only || only === "levels") for (const level of ["Easy", "Casual", "Medium", "Hard", "Expert"]) {
     // A full game by touch: the test's side plays loose captures-first moves until it's over.
     const g = await open(390, 700, true); await start(g, level); let slow = 0, turns = 0, spawns = 0;
     while (turns < 160) {

@@ -8,12 +8,13 @@ Every piece, the board and the home-screen scene are rendered from 3D models, no
   - The knight is its outline extruded and rounded, with a carved mane, on the same pedestal.
   - Two sides: `white` is warm ivory lacquer, `black` is obsidian lacquer.
   - Every sprite shares one camera frame sized for the king and one floor line, so the pieces keep their relative heights on the board (king tallest, pawn shortest).
-- `render.mjs`: runs the studio in headless Chromium (Playwright, port 4190) and writes the app's assets:
+- `render.mjs`: runs the studio in a quiet headless browser and writes to `art/out/`. `pack.py` then makes the app's assets:
   - `src/assets/pieces/<kind>-<side>.webp`: twelve 288px sprites with a baked contact shadow and a thin dark halo (stronger on ivory, so it stays readable on light squares)
-  - `src/assets/hero.webp`, `hero-tall.webp`: home-screen backdrops, a middlegame on a 3D board
-  - `art/piece-icon.png`: source for the app icon (the ivory bishop)
+  - `src/assets/hero.webp`, `hero-tall.webp`: home-screen backdrops, a queen, rook, bishop, knight and pawn in descending order
+  - `art/piece-icon.png`: source for the app icon
 - `board.mjs`: renders the board surface to `src/assets/board.webp`.
-- `contact-sheet.mjs`: review sheet of every sprite on both square colours, large and at 44px (`art/out/`, not committed).
+- `pack.py`: turns the renders in `art/out/` into the app's images and icons.
+- `sheet.py`: puts test screenshots side by side for review.
 - `preview-outline.mjs`: fast 2D check of the knight outline.
 
 ## Re-rendering
@@ -21,8 +22,7 @@ Every piece, the board and the home-screen scene are rendered from 3D models, no
 ```bash
 npm run art                                   # board + every sprite + hero shots + icon source
 node art/render.mjs queen-white queen-black   # just some sprites
-node art/contact-sheet.mjs                    # then look at art/out/contact-sheet.png
-npm run icons                                 # app icon from art/piece-icon.png
+npm run icons                                 # pack the renders into images and icons
 ```
 
 ## Changing the look
@@ -31,7 +31,6 @@ npm run icons                                 # app icon from art/piece-icon.png
 - Proportions: each `build<Piece>` function's profile; `STOCKY` widens all lathed pieces; `KNIGHT_SCALE` sizes the knight; `SPRITE_HALF` is the shared frame.
 - The bishop's cut: `BISHOP_CUT`.
 - Board colours: `LIGHT` / `DARK` in `board.mjs`, mirrored by `--board-light` / `--board-dark` in `src/theme/tokens.css`.
-- Icon background: the gradient in `scripts/make-app-icon.mjs`.
 - Knight shape: `KNIGHT_HEAD` in `shapes.mjs`. Check it in 2D first with `node art/preview-outline.mjs`.
 - How large pieces sit in their squares: `.piece-art` in `src/theme/game.css`.
 

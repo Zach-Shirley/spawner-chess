@@ -20,7 +20,7 @@ type HomeDialog = "rules" | "bots" | null;
 
 export function HomePage({ onStartLocal, onStartBot, onContinue }: HomePageProps) {
   const [dialog, setDialog] = useState<HomeDialog>(null);
-  const [botLevel, setBotLevel] = useState<BotLevel>("medium");
+  const [botLevel, setBotLevel] = useState<BotLevel>("casual");
   const [botColor, setBotColor] = useState<ColorChoice>("white");
   const { variant } = engine;
   const words = variant.name.split(" ");

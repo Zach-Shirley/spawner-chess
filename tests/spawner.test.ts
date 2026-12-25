@@ -124,7 +124,7 @@ describe("everything around the rules", () => {
   });
 
   it("every level plays legal, savable games", () => {
-    for (const level of ["easy", "medium", "hard", "expert"] as const) {
+    for (const level of ["easy", "casual", "medium", "hard", "expert"] as const) {
       const random = seeded(7);
       let s: GameState = engine.createInitialState();
       while (s.status.phase === "playing" && s.ply < 60) {

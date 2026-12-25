@@ -56,7 +56,7 @@ export const makeSpawner = (rule: SpawnRule) =>
       { title: "Where pawns can appear", text: "Not on either end rank, and not one step from promoting. A new piece may block a check or give one." },
       { title: "How to do it", text: "Tap a fed piece to move it. Tap it again, or press Spawn, to see where the new piece can go." }
     ],
-    credit: "An original variant by Foundry. Checkmate still wins. The first few captures decide a lot, so guard your pieces.",
+    credit: "An original variant by Foundry. Checkmate still wins.",
     initExtra: () => ({ marked: [], born: 0 }),
 
     pieceMoves(state, piece, from, std, options) {

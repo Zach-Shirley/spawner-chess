@@ -14,7 +14,7 @@ export function BotLevelPicker({ value, onChange }: { value: BotLevel; onChange:
           className={value === level ? "active" : ""}
           onClick={() => onChange(level)}
         >
-          {/* Strength pips: one, two or three lit. */}
+          {/* Strength pips: one to five lit. */}
           <span className="level-pips" aria-hidden="true">
             {LEVELS.map((_, pip) => (
               <i key={pip} className={pip <= index ? "lit" : ""} />

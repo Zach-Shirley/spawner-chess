@@ -1,4 +1,5 @@
 ok home: nothing wider than the screen 
+ok setup: nothing wider than the screen 
 ok rules: nothing wider than the screen 
 ok a fed queen shows its badge 
 ok first tap offers moves and a Spawn button 
@@ -16,6 +17,7 @@ ok hint White to move
 
 Hint: knight c3 to d5.
 ok home: nothing wider than the screen 
+ok setup: nothing wider than the screen 
 ok rules: nothing wider than the screen 
 ok a fed queen shows its badge 
 ok first tap offers moves and a Spawn button 
@@ -34,8 +36,9 @@ Move instead
 all good
 ok sideways: nothing wider than the screen 
 all good
-ok Easy: a whole game 45 turns, 0 spawn choices, slowest reply 800 ms | You lose Checkmate. Black wins 1 WHITE MATERIAL 25 BLACK MATERIAL 45 moves 0 hints White lost 14 Black lost 13 The rook on a3 attacks the king on e3. All 8 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 0 and Black spawned 7. Play again Main menu Review game View board
-ok Medium: a whole game 27 turns, 1 spawn choices, slowest reply 652 ms | You lose Checkmate. Black wins 18 WHITE MATERIAL 53 BLACK MATERIAL 27 moves 0 hints White lost 8 Black lost 3 The queen on c3 attacks the king on d3. All 6 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 1 and Black spawned 3. Play again Main menu Review game View board
-ok Hard: a whole game 12 turns, 0 spawn choices, slowest reply 1166 ms | You lose Checkmate. Black wins 24 WHITE MATERIAL 45 BLACK MATERIAL 12 moves 0 hints White lost 5 Black lost 0 The queen on f1 attacks the king on e1. All 2 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 0 and Black spawned 2. Play again Main menu Review game View board
-ok Expert: a whole game 20 turns, 0 spawn choices, slowest reply 3155 ms | You lose Checkmate. Black wins 17 WHITE MATERIAL 42 BLACK MATERIAL 20 moves 0 hints White lost 10 Black lost 1 The queen on f1 attacks the king on e1. All 3 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 0 and Black spawned 2. Play again Main menu Review game View board
+ok Easy: a whole game 69 turns, 3 spawn choices, slowest reply 5946 ms | You lose Checkmate. Black wins 0 WHITE MATERIAL 21 BLACK MATERIAL 69 moves 0 hints White lost 18 Black lost 16 The bishop on c5 attacks the king on a7. All 5 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 3 and Black spawned 8. Play again Main menu Review game View board
+ok Casual: a whole game 14 turns, 1 spawn choices, slowest reply 1035 ms | You lose Checkmate. Black wins 18 WHITE MATERIAL 47 BLACK MATERIAL 14 moves 0 hints White lost 6 Black lost 1 The knight on c3 attacks the king on e2. All 4 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 1 and Black spawned 1. Play again Main menu Review game View board
+ok Medium: a whole game 13 turns, 0 spawn choices, slowest reply 936 ms | You lose Checkmate. Black wins 25 WHITE MATERIAL 40 BLACK MATERIAL 13 moves 0 hints White lost 6 Black lost 1 The knight on f2 attacks the king on d1. All 3 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 0 and Black spawned 2. Play again Main menu Review game View board
+ok Hard: a whole game 7 turns, 0 spawn choices, slowest reply 2593 ms | You lose Checkmate. Black wins 37 WHITE MATERIAL 38 BLACK MATERIAL 7 moves 0 hints White lost 2 Black lost 1 The bishop on f2 attacks the king on e1. The one square it could reach is attacked, and nothing can take the attacker or block it. White spawned 0 and Black spawned 0. Play again Main menu Review game View board
+ok Expert: a whole game 8 turns, 0 spawn choices, slowest reply 4386 ms | You lose Checkmate. Black wins 26 WHITE MATERIAL 47 BLACK MATERIAL 8 moves 0 hints White lost 3 Black lost 0 The queen on d1 attacks the king on e1. Both squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 0 and Black spawned 0. Play again Main menu Review game View board
 all good

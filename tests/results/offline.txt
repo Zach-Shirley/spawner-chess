@@ -1,0 +1,1 @@
+{"url":"http://127.0.0.1:4173/","scope":"http://127.0.0.1:4173/","manifest":"http://127.0.0.1:4173/manifest.webmanifest","offlineTitle":"Spawner Chess","offlineMoves":["e4","Nf6"],"pathAfterStart":"/bot","errors":[]}
