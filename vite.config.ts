@@ -67,12 +67,12 @@ self.addEventListener("fetch", (event) => {
           if (response.ok) caches.open(VERSION).then((cache) => cache.put(SCOPE, response.clone()));
           return response;
         })
-        .catch(() => caches.match(SCOPE).then((hit) => hit || caches.match(new URL("./index.html", self.location).href)))
+        .catch(() => caches.match(SCOPE, { ignoreVary: true }).then((hit) => hit || caches.match(new URL("./index.html", self.location).href, { ignoreVary: true })))
     );
     return;
   }
   // Hashed assets: cache first.
-  event.respondWith(caches.match(request, { ignoreSearch: true }).then((hit) => hit || fetch(request)));
+  event.respondWith(caches.match(request, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(request)));
 });
 `;
 }
