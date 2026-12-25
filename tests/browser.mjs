@@ -44,6 +44,19 @@ try {
     await g.page.getByRole("button", { name: /Hint/ }).click(); await g.page.waitForFunction(() => /Hint:/.test(document.querySelector(".turn-status").innerText)); check("hint", true, await g.page.locator(".turn-status").innerText());
     await g.ctx.close();
   }
+  if (!only || only === "badges") {
+    // A queen first, then a knight, bishop and rook fed at once, on both square colours.
+    const g = await open(390, 700, true); await g.page.getByRole("button", { name: /Pass & Play/ }).tap(); await g.page.getByRole("button", { name: "Got it" }).tap();
+    for (const s of ["e2", "e4", "d7", "d5", "e4", "d5", "d8", "d5", "b1", "c3"]) await g.sq(s); await g.page.waitForTimeout(500); await g.shot("badge-queen");
+    for (const s of ["c8", "h3", "c3", "d5", "h3", "g2", "f1", "g2", "h7", "h5", "d1", "h5", "h8", "h5"]) await g.sq(s); await g.page.waitForTimeout(500); await g.shot("badges");
+    const size = await g.page.evaluate(() => [...document.querySelectorAll(".piece-badge:has(.fed-badge)")].map((e) => { const b = e.getBoundingClientRect(), q = e.closest("[data-square]"), s = q.getBoundingClientRect(); return { at: q.dataset.square, px: Math.round(b.width), share: +(b.width * b.height / s.width / s.height).toFixed(2), inside: b.right <= s.right + 1 && b.bottom <= s.bottom + 1 }; }));
+    check("three badges, at least 18 px, on under a fifth of the square", size.length === 3 && size.every((b) => b.px >= 18 && b.share < 0.2 && b.inside), JSON.stringify(size)); await g.ctx.close();
+  }
+  if (!only || only === "resign") for (const [mode, side] of [["bot", "White"], ["bot", "Black"], ["pass", "first"]]) {
+    const g = await open(390, 700, true); if (mode === "bot") await start(g, "Easy", side); else { await g.page.getByRole("button", { name: /Pass & Play/ }).tap(); const go = g.page.getByRole("button", { name: "Start game" }); if (await go.count()) await go.tap(); const ok = g.page.getByRole("button", { name: "Got it" }); if (await ok.count()) await ok.tap(); }
+    await g.page.waitForFunction(() => document.querySelector(".movable-square")); await g.page.getByRole("button", { name: "Resign", exact: true }).first().tap(); await g.page.waitForTimeout(300); await g.page.locator(".modal-dialog [data-autofocus]").tap();
+    const why = await g.page.locator("[data-why]").innerText(); check(`resign, ${mode} ${side}`, mode === "bot" ? why.startsWith("You resigned") : /^White resigned/.test(why), `${await g.page.locator(".modal-dialog h2").innerText()} | ${why}`); await g.page.waitForTimeout(300); await g.shot(`resign-${mode}-${side}`); await g.ctx.close();
+  }
   if (!only || only === "sideways") for (const [w, h] of [[812, 375], [667, 375]]) {
     const g = await open(w, h, true); await g.shot("home");
     const inView = (name) => g.page.getByRole("button", { name }).evaluate((e) => { const r = e.getBoundingClientRect(), y = Math.min(innerHeight - 1, r.bottom - 2); return r.top >= 0 && r.bottom <= innerHeight && e.contains(document.elementFromPoint(r.left + r.width / 2, y)); });

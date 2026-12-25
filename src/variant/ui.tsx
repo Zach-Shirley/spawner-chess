@@ -1,7 +1,7 @@
 // What the board shows about spawning. Presentation only; the rules are in spawner.ts.
 import type { ReactNode } from "react";
+import { ChessBishop, ChessKnight, ChessPawn, ChessRook } from "lucide-react";
 import type { GameState, Piece, Player, PlayerView, Square } from "../engine";
-import { pieceSprite } from "../ui/PieceToken";
 import { CHILD } from "./spawner";
 
 export type VariantUi = {
@@ -12,14 +12,19 @@ export type VariantUi = {
   endNote?: (state: GameState) => string;
 };
 
+// What the badge shows: a flat white shape, because a shrunken piece can't be read on a phone.
+const SHAPES = { rook: ChessRook, bishop: ChessBishop, knight: ChessKnight, pawn: ChessPawn } as Record<string, typeof ChessRook>;
+
 export const isFed = (state: GameState, piece: Piece | null) => Boolean(piece && CHILD[piece.kind] && state.extra?.marked.includes(piece.id));
 
 const spawned = (state: GameState, player: Player) => state.moveLog.filter((entry) => entry.tag === "spawn" && entry.player === player).length;
 const fed = (state: GameState, player: Player) => state.board.flat().filter((piece) => piece?.player === player && isFed(state, piece)).length;
 
 export const VARIANT_UI: VariantUi = {
-  pieceBadge: (_view, piece, _square, state) =>
-    isFed(state, piece) ? <img className="fed-badge" src={pieceSprite(piece.player, CHILD[piece.kind]!)} alt="" draggable="false" /> : null,
+  pieceBadge: (_view, piece, _square, state) => {
+    const Shape = isFed(state, piece) ? SHAPES[CHILD[piece.kind]!] : null;
+    return Shape ? <Shape className="fed-badge" aria-hidden="true" /> : null;
+  },
   squareNote: (piece, state) => (piece && isFed(state, piece) ? `, fed, can spawn a ${CHILD[piece.kind]}` : ""),
   squareClassName: (_view, square, piece, state) => {
     const last = state.moveLog.at(-1);

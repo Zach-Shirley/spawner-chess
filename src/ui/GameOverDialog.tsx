@@ -92,7 +92,7 @@ export function GameOverDialog({
         <span>White lost <strong>{lostWhite}</strong></span>
         <span>Black lost <strong>{lostBlack}</strong></span>
       </div>
-      <p className="game-over-note" data-why>{explainEnd(engine, state)}</p>
+      <p className="game-over-note" data-why>{explainEnd(engine, state, you)}</p>
       {VARIANT_UI.endNote ? <p className="game-over-note">{VARIANT_UI.endNote(state)}</p> : null}
       {note ? <p className="game-over-note">{note}</p> : null}
       <div className="game-over-actions">

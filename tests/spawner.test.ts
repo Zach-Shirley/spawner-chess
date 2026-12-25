@@ -136,3 +136,22 @@ describe("everything around the rules", () => {
     }
   }, 90_000);
 });
+
+describe("the end card after a resignation", () => {
+  const start = engine.createInitialState();
+  const later = engine.apply(start, engine.legalMoves(start)[0].id);
+  // Whoever's turn it is, it names the side that resigned.
+  for (const [turn, state] of [["White", start], ["Black", later]] as const) {
+    it(`on ${turn}'s turn`, () => {
+      const white = engine.resign(state, "white"), black = engine.resign(state, "black");
+      // Two players on one device.
+      expect(explainEnd(engine, white, null)).toBe("White resigned, so Black wins.");
+      expect(explainEnd(engine, black, null)).toBe("Black resigned, so White wins.");
+      // Against a bot or online, from each side.
+      expect(explainEnd(engine, white, "white")).toBe("You resigned, so Black wins.");
+      expect(explainEnd(engine, white, "black")).toBe("White resigned, so you win.");
+      expect(explainEnd(engine, black, "black")).toBe("You resigned, so White wins.");
+      expect(explainEnd(engine, black, "white")).toBe("Black resigned, so you win.");
+    });
+  }
+});
