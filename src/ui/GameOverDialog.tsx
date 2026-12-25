@@ -1,0 +1,129 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { engine, getMaterial, playerName, type GameState, type Player } from "../game";
+import { piecesLost } from "../captures";
+import { Modal } from "./Modal";
+import { pieceSprite } from "./PieceToken";
+import { explainEnd } from "../explain";
+import { VARIANT_UI } from "../variant/ui";
+
+export type GameOverAction = {
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+};
+
+const DRAW_TITLES: Record<string, string> = {
+  stalemate: "Stalemate",
+  "threefold-repetition": "Draw by repetition",
+  "fifty-move": "Draw by the fifty-move rule",
+  "insufficient-material": "Draw"
+};
+
+// The headline for a finished game. `you` is the local player's side, or null when both sides
+// share the screen.
+export function resultTitle(state: GameState, you: Player | null): string {
+  const { status } = state;
+  if (status.phase === "draw") return DRAW_TITLES[status.reason] ?? "Draw";
+  if (status.phase !== "won") return "";
+  if (you === null) return `${playerName(status.winner)} wins!`;
+  return status.winner === you ? "You win!" : "You lose";
+}
+
+// Shows once each time a game ends. "View board" closes it so the final position can be studied.
+export function GameOverDialog({
+  state,
+  you,
+  actions,
+  note,
+  hintsUsed = 0,
+  onReview,
+  suppressed = false
+}: {
+  state: GameState;
+  // The local player's side, or null in pass-and-play where both sides share the screen.
+  you: Player | null;
+  // The first action is the primary button.
+  actions: GameOverAction[];
+  note?: ReactNode;
+  hintsUsed?: number;
+  // Closes the dialog and steps into move review from the start.
+  onReview?: () => void;
+  // Another dialog is open: hide without forgetting that the player closed this one.
+  suppressed?: boolean;
+}) {
+  const [dismissed, setDismissed] = useState(false);
+  const isOver = state.status.phase !== "playing";
+
+  // A new game (rematch, play again) re-arms the dialog.
+  useEffect(() => {
+    if (!isOver) setDismissed(false);
+  }, [isOver]);
+
+  if (state.status.phase === "playing" || dismissed || suppressed) return null;
+
+  const winner = state.status.phase === "won" ? state.status.winner : null;
+  const lost = you !== null && winner !== null && winner !== you;
+  const tone = winner === null ? "default" : lost ? "defeat" : "victory";
+  // The game is over, so everything is revealed.
+  const full = engine.view(state, null);
+  const { score } = getMaterial(full.board, full.moveLog);
+  const fullMoves = Math.ceil(full.moveLog.length / 2);
+  const lostWhite = piecesLost(full.moveLog, "white").length;
+  const lostBlack = piecesLost(full.moveLog, "black").length;
+
+  return (
+    <Modal title={resultTitle(state, you)} description={state.status.message} onClose={() => setDismissed(true)} tone={tone}>
+      <div className="result-score" aria-label={`Final material: White ${score.white}, Black ${score.black}`}>
+        {(["white", "black"] as const).map((side) => (
+          <div className={`result-side ${side} ${winner === side ? "winner" : ""} ${winner === null ? "drawn" : ""}`} key={side}>
+            <img src={pieceSprite(side, "king")} alt="" draggable="false" />
+            <strong>{score[side]}</strong>
+            <span>{playerName(side)} material</span>
+          </div>
+        ))}
+      </div>
+      <div className="result-stats" aria-label="Game statistics">
+        <span>
+          <strong>{fullMoves}</strong> {fullMoves === 1 ? "move" : "moves"}
+        </span>
+        <span>
+          <strong>{hintsUsed}</strong> {hintsUsed === 1 ? "hint" : "hints"}
+        </span>
+        <span>White lost <strong>{lostWhite}</strong></span>
+        <span>Black lost <strong>{lostBlack}</strong></span>
+      </div>
+      <p className="game-over-note" data-why>{explainEnd(engine, state)}</p>
+      {VARIANT_UI.endNote ? <p className="game-over-note">{VARIANT_UI.endNote(state)}</p> : null}
+      {note ? <p className="game-over-note">{note}</p> : null}
+      <div className="game-over-actions">
+        {actions.map((action, index) => (
+          <button
+            key={action.label}
+            className={`button ${index === 0 ? "primary" : "secondary"}`}
+            type="button"
+            data-autofocus={index === 0 ? true : undefined}
+            disabled={action.disabled}
+            onClick={action.onClick}
+          >
+            {action.label}
+          </button>
+        ))}
+        {onReview ? (
+          <button
+            className="button secondary"
+            type="button"
+            onClick={() => {
+              setDismissed(true);
+              onReview();
+            }}
+          >
+            Review game
+          </button>
+        ) : null}
+        <button className="button ghost" type="button" onClick={() => setDismissed(true)}>
+          View board
+        </button>
+      </div>
+    </Modal>
+  );
+}

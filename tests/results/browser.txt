@@ -1,0 +1,39 @@
+ok home: nothing wider than the screen 
+ok rules: nothing wider than the screen 
+ok a fed queen shows its badge 
+ok first tap offers moves and a Spawn button 
+ok second tap offers spawn squares 8
+ok spawning: nothing wider than the screen 
+ok the button switches back 
+ok a rook is born on d6 
+ok the queen is no longer fed 
+ok undo takes the spawn back 
+ok a reload keeps the game and the meal 
+ok buttons are big enough to tap Return home|Turn sound on
+ok keyboard: S switches to spawning 
+ok keyboard: arrows and Enter spawn 
+ok hint White to move
+
+Hint: knight c3 to d5.
+ok home: nothing wider than the screen 
+ok rules: nothing wider than the screen 
+ok a fed queen shows its badge 
+ok first tap offers moves and a Spawn button 
+ok second tap offers spawn squares 8
+ok spawning: nothing wider than the screen 
+ok the button switches back 
+ok a rook is born on d6 
+ok the queen is no longer fed 
+ok undo takes the spawn back 
+ok a reload keeps the game and the meal 
+ok buttons are big enough to tap 
+ok hint Black to move
+
+Hint: the queen on d5 spawns a rook on e6.
+Move instead
+all good
+ok sideways: nothing wider than the screen 
+all good
+ok Easy: a whole game 45 turns, 0 spawn choices, slowest reply 800 ms | You lose Checkmate. Black wins 1 WHITE MATERIAL 25 BLACK MATERIAL 45 moves 0 hints White lost 14 Black lost 13 The rook on a3 attacks the king on e3. All 8 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 0 and Black spawned 7. Play again Main menu Review game View board
+ok Medium: a whole game 27 turns, 1 spawn choices, slowest reply 652 ms | You lose Checkmate. Black wins 18 WHITE MATERIAL 53 BLACK MATERIAL 27 moves 0 hints White lost 8 Black lost 3 The queen on c3 attacks the king on d3. All 6 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 1 and Black spawned 3. Play again Main menu Review game View board
+ok Hard: a whole game 12 turns, 0 spawn choices, slowest reply 1166 ms | You lose Checkmate. Black wins 24 WHITE MATERIAL 45 BLACK MATERIAL 12 moves 0 hints White lost 5 Black lost 0 The queen on f1 attacks the king on e1. All 2 squares it could reach are attacked, and nothing can take the attacker or block it. White spawned 0 and Black spawned 2. Play again Main menu Review game View board

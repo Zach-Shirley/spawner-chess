@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.env*
+.claude/
+art/out/
+*.log
+.vercel
