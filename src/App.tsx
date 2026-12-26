@@ -38,6 +38,9 @@ export function App() {
       const saved = loadSavedGame();
       if (saved && next !== "/" && Boolean(saved.bot) === (next === "/bot")) {
         setSession((current) => ({ id: current.id + 1, bot: saved.bot ?? undefined, resume: saved.history, hintsUsed: saved.hintsUsed }));
+      } else if (next !== "/") {
+        // The game that was here is over: open a fresh board instead of its old position.
+        setSession((current) => ({ ...current, id: current.id + 1, resume: undefined, hintsUsed: undefined }));
       }
       setRoute(next);
     };
